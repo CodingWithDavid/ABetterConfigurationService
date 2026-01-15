@@ -1,0 +1,29 @@
+@page "/settings"
+
+@using BetterConfigService
+@using Microsoft.Extensions.Options
+
+@inject IOptions<AppConfig> configService
+
+<PageTitle>Settings</PageTitle>
+
+<h1>Application Settings</h1>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Setting</th>
+            <th>Value</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>InCounter</td>
+            <td>@configService.Value.InCounter</td>
+        </tr>
+        <tr>
+            <td>FeatureFlagStyleTable</td>
+            <td>@configService.Value.FeatureFlagStyleTable</td>
+        </tr>
+    </tbody>
+</table>

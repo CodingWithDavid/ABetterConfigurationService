@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="ABetterConfigurationService/ABetterConfigurationService.csproj" />
+  <Project Path="BetterConfigService/BetterConfigService.csproj" />
+</Solution>

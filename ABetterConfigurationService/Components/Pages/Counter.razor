@@ -1,0 +1,28 @@
+﻿@page "/counter"
+@using BetterConfigService
+@using Microsoft.Extensions.Options
+
+@inject IOptions<AppConfig> configService
+
+<PageTitle>Counter</PageTitle>
+
+<h1>Counter</h1>
+
+<p role="status">Current count: @currentCount</p>
+
+<button class="btn btn-primary" @onclick="IncrementCount">Click me</button>
+
+@code {
+    private int currentCount = 0;
+    private int stepAmount = 1;
+
+    protected override async Task OnInitializedAsync()
+    {
+        stepAmount = configService.Value.InCounter;
+    }
+
+    private void IncrementCount()
+    {
+        currentCount += stepAmount;
+    }
+}
